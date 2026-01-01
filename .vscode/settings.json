@@ -67,5 +67,9 @@
     "*.sln": "*.csproj"
   },
   "dotnet.defaultSolution": "Energy.sln",
-  "cSpell.words": ["Hashtable"]
+  "cSpell.words": [
+    "Hashtable",
+    "Tilemap",
+    "Tilemaps"
+  ]
 }

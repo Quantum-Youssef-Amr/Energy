@@ -35,7 +35,7 @@ public class TileMapController : MonoBehaviour
     void Start()
     {
         BuildMap();
-        GameEventBus.OnMapFinishBuild?.Invoke(Map);
+        GameEventBus.OnMapFinishBuild?.Invoke(Map, width, length);
     }
 
     private void BuildMap()
