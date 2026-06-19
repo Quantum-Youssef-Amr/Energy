@@ -23,32 +23,30 @@ public class TileMapController : MonoBehaviour
 
     private void InitMap(int width, int length)
     {
-        for (int y = 0; y < length; y++)
-        {
-            for (int x = 0; x < width; x++)
-            {
-                Map[x, y] = new();
-            }
-        }
+        Map = new Tile[width, length];
     }
 
     void Start()
     {
         BuildMap();
-        GameEventBus.OnMapFinishBuild?.Invoke(Map, width, length);
     }
 
     private void BuildMap()
     {
-        for (int y = 0; y < length; y++)
+        UnityEngine.Random.InitState(Mathf.RoundToInt(UnityEngine.Random.value * 1000));
+        for (float y = 0.0F; y < length; y++)
         {
-            for (int x = 0; x < width; x++)
+            for (float x = 0.0F; x < width; x++)
             {
-                float m_noiseValue = noise.cnoise(new float2(x, y) * noiseZoom);
-                if (m_noiseValue > LandThreshold)
-                    Map[x, y].tileType = TileType.Grass;
+                float xCoord = x / width * noiseZoom;
+                float yCoord = y / length * noiseZoom;
+                float sample = noise.srnoise(new float2(xCoord, yCoord), 2);
+                Map[(int)x, (int)y] = new(
+                  sample > LandThreshold ? TileType.Grass : TileType.Air
+                );
             }
         }
+        GameEventBus.OnMapFinishBuild?.Invoke(Map, width, length);
     }
 }
 
@@ -57,7 +55,8 @@ public struct Tile
     public TileType tileType;
     public bool is_empty;
 
-    public Tile(TileType tileType = TileType.Air, bool is_empty = true)
+    public Tile(TileType tileType = TileType.Grass,
+                bool is_empty = true)
     {
         this.tileType = tileType;
         this.is_empty = is_empty;

@@ -66,10 +66,6 @@
   "explorer.fileNesting.patterns": {
     "*.sln": "*.csproj"
   },
-  "dotnet.defaultSolution": "Energy.sln",
-  "cSpell.words": [
-    "Hashtable",
-    "Tilemap",
-    "Tilemaps"
-  ]
+  "dotnet.defaultSolution": "Energy.slnx",
+  "cSpell.words": ["cnoise", "Hashtable", "Tilemap", "Tilemaps"]
 }

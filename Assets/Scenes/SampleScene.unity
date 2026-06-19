@@ -351,6 +351,7 @@ GameObject:
   - component: {fileID: 991507344}
   - component: {fileID: 991507343}
   - component: {fileID: 991507345}
+  - component: {fileID: 991507346}
   m_Layer: 0
   m_Name: Map
   m_TagString: Untagged
@@ -398,10 +399,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bc9412ad485b3b0a8529aa77333e26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileMapController
-  width: 5
-  length: 5
-  noiseZoom: 0
+  width: 100
+  length: 100
+  noiseZoom: 10
   LandThreshold: 0
+--- !u!114 &991507346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 991507342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93913ea5032c7de92880b5c7f4ee34bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapWorldBuilder
+  WorldTileMap: {fileID: 1560595353}
+  GrassTile: {fileID: 11400000, guid: 785eef90c4cf2560fb2853a47d913697, type: 2}
 --- !u!1 &1230639832
 GameObject:
   m_ObjectHideFlags: 0
@@ -421,6 +436,7 @@ GameObject:
   m_IsActive: 1
 --- !u!212 &1230639833
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -466,6 +482,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -475,7 +492,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1230639834
 Transform:
@@ -527,6 +543,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &1560595352
 TilemapRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -572,6 +589,7 @@ TilemapRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -579,7 +597,6 @@ TilemapRenderer:
   m_SortOrder: 3
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
-  m_MaskInteraction: 0
 --- !u!1839735485 &1560595353
 Tilemap:
   m_ObjectHideFlags: 0
